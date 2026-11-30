@@ -1,0 +1,55 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+
+
+</head>
+<body>
+
+    <table>
+        <thead>
+          <tr>
+                <th>ID</th>
+                <th>NAME</th>
+                <th>EMAIL</th>
+                <th>DESIGNATION</th>
+                <th>SALARY</th>
+                <th>ACTIVE ?</th>
+                <th>DEPARTMENT</th>
+                <th>MANAGER</th>
+                <th>ACTION</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for e in employ %}
+            <tr>
+                <td>{{e.id}}</td>
+                <td>{{e.full_name}}</td>
+                <td>{{e.mail}}</td>
+                <td>{{e.designation}}</td>
+                <td>{{e.salary}}</td>
+                <td>{{e.is_active}}</td>
+                <td>{{e.department}}</td>
+                <td>{{e.manager}}</td>
+                <td>
+                    <div>
+                        <a href="{% url 'employee_detail' e.id%}"><i class="fa fa-eye"></i></a>
+                        <a href=""><i class="fa fa-edit"></i></a>
+                        <a href=""><i class="fa fa-trash"></i></a>
+                    </div>
+                </td>
+            </tr>
+
+            {% endfor %}
+        </tbody>
+         
+    </table>
+    
+</body>
+</html>
