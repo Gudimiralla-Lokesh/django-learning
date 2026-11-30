@@ -1,1 +1,24 @@
-<h2>hi i am in employee detail page {{employee.email}}</h2>
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+
+
+</head>
+<body>
+ <h2>Employee - Details {{employee.full_name}}</h2>
+ <p>Email:{{employee.email}} </p>
+ <p>Designation: {{employee.designation}}</p>
+ <p>salary: {{employee.salary}}</p>
+ <p>Manager: employee.manager</p>
+ <p>date of joining: {{employee.joining_date}}</p>
+ <p>Department :{{employee.department}}</p>
+ <p>status:{{employee.is_active}}</p>   
+    
+</body>
+</html>
