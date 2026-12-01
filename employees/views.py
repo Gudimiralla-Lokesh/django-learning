@@ -1,5 +1,6 @@
 from django.shortcuts import render,get_object_or_404
 from .models import Employee
+from .forms import EmployeeForm
 
 # Create your views here.
 def employee_detail(request, id):
@@ -8,3 +9,10 @@ def employee_detail(request, id):
         'employee': employee
     }
     return render(request, 'employee_detail.html',context)
+
+def add_employee(request):
+    forms = EmployeeForm()
+    context = {
+        'forms':forms
+    }
+    return render(request, 'add_employee.html',context)

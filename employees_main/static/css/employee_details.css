@@ -1,0 +1,74 @@
+
+/* Google Font */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+
+/* Global Reset */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* Body */
+body {
+    font-family: 'Inter', sans-serif;
+    background: #101820;
+    color: #eeeeee;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 30px 20px;
+}
+
+/* Employee Heading */
+h2 {
+    width: 100%;
+    max-width: 600px;
+    background: #1b2836;
+    color: #00ADB5;
+    padding: 25px;
+    font-size: 25px;
+    font-weight: 700;
+    border-radius: 12px 12px 0 0;
+    border-bottom: 2px solid #00ADB5;
+}
+
+/* Employee Details */
+p {
+    width: 100%;
+    max-width: 600px;
+    background: #1b2836;
+    padding: 18px 25px;
+    font-size: 15px;
+    color: #cccccc;
+    border-bottom: 1px solid #344252;
+    transition: 0.3s ease;
+}
+
+/* Hover Effect */
+p:hover {
+    background: #263747;
+    color: #ffffff;
+    padding-left: 32px;
+}
+
+/* Last Detail */
+p:last-child {
+    border-radius: 0 0 12px 12px;
+    border-bottom: none;
+}
+
+/* Responsive Design */
+@media (max-width: 600px) {
+    h2 {
+        font-size: 20px;
+        padding: 20px;
+    }
+
+    p {
+        font-size: 13px;
+        padding: 16px 20px;
+    }
+}

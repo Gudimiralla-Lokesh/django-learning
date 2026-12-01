@@ -5,17 +5,18 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Document</title>
-    <link rel="stylesheet" href="{% static 'css/style.css' %}">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+    <link rel="stylesheet" href="{% static 'css/employee_details.css' %}">
+    <!-- <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css"> -->
 
 
 </head>
 <body>
+ <img src="{{employee.image.url}}" alt="{{employee.full_name}} Image" width="200">
  <h2>Employee - Details {{employee.full_name}}</h2>
  <p>Email:{{employee.email}} </p>
  <p>Designation: {{employee.designation}}</p>
  <p>salary: {{employee.salary}}</p>
- <p>Manager: employee.manager</p>
+ <p>Manager: {{employee.manager}}</p>
  <p>date of joining: {{employee.joining_date}}</p>
  <p>Department :{{employee.department}}</p>
  <p>status:{{employee.is_active}}</p>   
