@@ -12,6 +12,12 @@ def employee_detail(request, id):
 
 def add_employee(request):
     forms = EmployeeForm()
+    if request.method == 'POST':
+        form = EmployeeForm(request.POST, request.FILES)
+        if form.is_valid():
+            form.save()
+        else:
+            print(form.errors)
     context = {
         'forms':forms
     }
