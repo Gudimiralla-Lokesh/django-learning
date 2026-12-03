@@ -3,6 +3,7 @@ from employees.models import Employee
 from django.shortcuts import render
 
 
+
 def home(request):
     employees = Employee.objects.all()
     
