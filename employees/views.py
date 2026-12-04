@@ -10,6 +10,7 @@ def employee_detail(request, id):
     }
     return render(request, 'employee_detail.html',context)
 
+
 def add_employee(request):
     forms = EmployeeForm()
     if request.method == 'POST':
@@ -24,3 +25,21 @@ def add_employee(request):
         'forms':forms
     }
     return render(request, 'add_employee.html',context)
+
+
+def update_employee(request, id):
+    employee = get_object_or_404(Employee, id = id)
+    forms = EmployeeForm(instance=employee)
+    if request.method == 'POST':
+        form = EmployeeForm(request.POST, request.FILES, instance=employee)
+        if form.is_valid():
+            form.save()
+            return redirect('home')
+
+       
+
+    context = {
+        'forms' : forms,
+        'employee': employee
+    }        
+    return render(request, 'update_employee.html', context)

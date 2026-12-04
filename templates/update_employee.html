@@ -1,0 +1,18 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Update_employee</title>
+    <link rel="stylesheet" href="{% static 'css/update.css' %}">
+</head>
+<body>
+<form action="{% url 'update_employee' employee.id %}" method = "POST" enctype = "multipart/form-data">
+    {% csrf_token %}
+
+    {{forms.as_p}}
+    <button type="submit">Submit</button>
+</form>
+</body>
+</html>
