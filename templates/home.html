@@ -11,7 +11,22 @@
 
 </head>
 <body>
-    <a href="{% url 'add_employee' %}" style="float:right; margin-right: 200px;">Add Employee</a>
+    <a href="{% url 'add_employee' %}"
+   style="float: right;
+          margin-right: 0;
+          padding: 12px 24px;
+          background-color: #263b63;
+          color: white;
+          text-decoration: none;
+          font-size: 14px;
+          font-weight: 600;
+          border-radius: 8px;
+          font-family: Arial, sans-serif;
+          box-shadow: 0 4px 10px rgba(0,0,0,0.1);">
+    + Add Employee
+</a>
+    <h2 class="page-title">Employee Management</h2>
+    <p class="page-subtitle">Manage your employees and their information.</p>
     <br><br>
 
     <table>
@@ -31,7 +46,7 @@
         <tbody>
             {% for e in employ %}
             <tr>
-                <td>{{e.id}}</td>
+                <td>{{ forloop.counter }}</td>
                 <td>{{e.full_name}}</td>
                 <td>{{e.mail}}</td>
                 <td>{{e.designation}}</td>
@@ -43,7 +58,12 @@
                     <div>
                         <a href="{% url 'employee_detail' e.id %}"><i class="fa fa-eye"></i></a>
                         <a href="{% url 'update_employee' e.id %}"><i class="fa fa-edit"></i></a>
-                        <a href=""><i class="fa fa-trash"></i></a>
+                        <form action="{% url 'delete_employee' e.id %}" method="POST">
+                            {% csrf_token %}
+                            <button>
+                                <i class="fa fa-trash"></i>
+                            </button>
+                        </form>
                     </div>
                 </td>
             </tr>

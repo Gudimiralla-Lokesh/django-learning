@@ -1,58 +1,138 @@
-    
-body {
-    font-family: "Inter", sans-serif;
-    background: #f5f5f5;
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+
+* {
     margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Inter', sans-serif;
+    background-color: #f3f5f9;
+    color: #263248;
     padding: 40px;
-    text-align: center;
-                   }
+}
 
-h2 {
-    margin-bottom: 20px;
-    color: #333;
-    }
-
-table {
-    margin: auto; /* center the table */
-    border-collapse: collapse;
-    width: 90%;
-    max-width: 900px;
-    background: white;
-    border-radius: 8px;
-    overflow: hidden;
-    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
-      }
-
-thead {
-    background: #4a90e2;
+/* Add Employee Link */
+body > a {
+    float: right;
+    margin-right: 0 !important;
+    margin-bottom: 25px;
+    padding: 12px 22px;
+    background-color: #263b63;
     color: white;
-      }
+    text-decoration: none;
+    border-radius: 7px;
+    font-size: 14px;
+    font-weight: 600;
+    transition: 0.3s;
+}
 
-th, td {
-    padding: 12px 15px;
-    border-bottom: 1px solid #ddd;
-       }
+body > a:hover {
+    background-color: #172b4d;
+    box-shadow: 0 4px 12px rgba(38, 59, 99, 0.2);
+}
 
-tbody tr:hover {
-    background: #f1f1f1;
-             }
+/* Table */
+table {
+    width: 100%;
+    border-collapse: collapse;
+    background-color: white;
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.06);
+    margin-top: 20px;
+}
+
+/* Table Heading */
+thead {
+    background-color: #263b63;
+    color: white;
+}
 
 th {
-    text-transform: uppercase;
-    font-size: 14px;
+    padding: 17px 12px;
+    text-align: left;
+    font-size: 12px;
+    font-weight: 600;
     letter-spacing: 0.5px;
-    }
+    white-space: nowrap;
+}
 
+/* Table Data */
 td {
-    color: #555;
-    font-size: 15px;
-   }
+    padding: 16px 12px;
+    font-size: 13px;
+    color: #526078;
+    border-bottom: 1px solid #edf0f5;
+}
+
+tbody tr {
+    transition: 0.2s ease;
+}
+
+tbody tr:hover {
+    background-color: #f3f7fd;
+}
 
 tbody tr:last-child td {
     border-bottom: none;
+}
+
+/* First Column */
+td:first-child {
+    font-weight: 700;
+    color: #263b63;
+}
+
+/* Action Icons */
+td:last-child > div {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+td:last-child a {
+    color: #64748b;
+    font-size: 17px;
+    text-decoration: none;
+}
+
+td:last-child a:first-child:hover {
+    color: #2563eb;
+}
+
+td:last-child a:nth-child(2):hover {
+    color: #16a34a;
+}
+
+/* Delete Button */
+td:last-child form {
+    display: inline-flex;
+    margin: 0;
+}
+
+td:last-child button {
+    border: none;
+    background: none;
+    color: #dc6262;
+    font-size: 17px;
+    cursor: pointer;
+}
+
+td:last-child button:hover {
+    color: #b91c1c;
+}
+
+/* Mobile Responsive */
+@media screen and (max-width: 1000px) {
+    body {
+        padding: 20px;
+        overflow-x: auto;
     }
-.text-center{
-    text-align: center;
-    padding-top: 100px;
+
+    table {
+        min-width: 950px;
     }
-    
+}
