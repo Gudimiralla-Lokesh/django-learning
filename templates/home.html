@@ -25,6 +25,13 @@
           box-shadow: 0 4px 10px rgba(0,0,0,0.1);">
     + Add Employee
 </a>
+ {% if not user.is_authenticated %}
+ <a href="{% url 'register' %}">Register</a>&emsp;
+ <a href="{% url 'login' %}">Login</a>
+ {% else %}
+ Your are logged in as {{ user }}
+ {% endif %}  
+    
     <h2 class="page-title">Employee Management</h2>
     <p class="page-subtitle">Manage your employees and their information.</p>
     <br><br>

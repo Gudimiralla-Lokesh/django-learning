@@ -41,6 +41,9 @@ INSTALLED_APPS = [
     
     'employees',
     'accounts',
+
+    'crispy_forms',
+    "crispy_bootstrap5",
 ]
 
 MIDDLEWARE = [
@@ -134,3 +137,5 @@ MAILERS = {
 
 MEDIA_URL = '/media/'
 MEDIA_ROOT = BASE_DIR/'media'
+
+CRISPY_TEMPLATE_PACK = "bootstrap5"
