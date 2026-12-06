@@ -26,6 +26,7 @@ urlpatterns = [
     path('employee/', include('employees.urls')),
     path('register/',AccountsViews.register,name='register'),
     path('login/',AccountsViews.login,name='login'),
+    path('logout/', AccountsViews.logout, name='logout'),
 ]
 
 if settings.DEBUG:

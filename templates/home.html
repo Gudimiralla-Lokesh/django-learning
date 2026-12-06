@@ -29,7 +29,8 @@
  <a href="{% url 'register' %}">Register</a>&emsp;
  <a href="{% url 'login' %}">Login</a>
  {% else %}
- Your are logged in as {{ user }}
+ Your are logged in as {{ user }} &emsp;
+ <a href="{% url 'logout' %}">Logout</a>
  {% endif %}  
     
     <h2 class="page-title">Employee Management</h2>
