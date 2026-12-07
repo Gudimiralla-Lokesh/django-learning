@@ -45,7 +45,7 @@ def update_employee(request, id):
     }        
     return render(request, 'update_employee.html', context)
 
-
+@permission_required('employees.delete_employee',raise_exception=True)
 def delete_employee(request, id):
     employee = get_object_or_404(Employee, id = id)
     if request.method == 'POST':
