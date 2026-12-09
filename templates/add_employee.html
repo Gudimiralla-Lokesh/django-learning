@@ -16,8 +16,7 @@
     <form action="{% url 'add_employee' %}"
           method="POST"
           enctype="multipart/form-data"
-          autocomplete="on">
-
+          autocomplete="on"> 
         {% csrf_token %}
         {{ forms.as_p }}
 
@@ -25,7 +24,9 @@
     </form>
 
 {% else %}
+    
     <p>You do not have permission to add an employee.</p>
-{% endif %}   
+
+    {% endif %}   
 </body>
 </html>
